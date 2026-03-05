@@ -30,7 +30,7 @@ void AMyActor::Tick(float DeltaTime)
 }
 
 // 랜덤으로 움직이는 함수
-double AMyActor::Move()
+double AMyActor::RandomMoveAndGetDistance()
 {
 	// 액터의 현재 위치
 	FVector CurrentLocation = GetActorLocation();
@@ -40,7 +40,7 @@ double AMyActor::Move()
 	int32 RandomIndex = FMath::RandRange(0, 2);
 	
 	// 랜덤 이동 거리
-	double MoveDistance = FMath::FRandRange(0.0f, MaxMoveDistance);
+	double MoveDistance = FMath::RandRange(0.0, MaxMoveDistance);
 
 	// 액터의 최종 위치
 	FVector NewLocation = CurrentLocation + (AxisVectors[RandomIndex] * MoveDistance);
@@ -52,11 +52,11 @@ double AMyActor::Move()
 }
 
 // 랜덤으로 각도 변경
-double AMyActor::Turn()
+double AMyActor::RandomTurnAndGetAngle()
 {
 	// 랜덤 축과 회전 각도
 	int32 RandomIndex = FMath::RandRange(0, 2);
-	float RandomAngle = FMath::RandRange(-90.0f, 90.0f);
+	float RandomAngle = FMath::RandRange(-90.0, 90.0);
 
 	FRotator AddRotation = FRotator::ZeroRotator;
 
@@ -78,12 +78,12 @@ void AMyActor::RandomEvent()
 
 	if (RandomIndex == 0) 
 	{
-		TotalMoveDistance += Move(); 
+		TotalMoveDistance += RandomMoveAndGetDistance();
 		MoveCount++;
 	}
 	else
 	{
-		TotalTurnAngle += Turn();
+		TotalTurnAngle += RandomTurnAndGetAngle();
 		TurnCount++;
 	}
 

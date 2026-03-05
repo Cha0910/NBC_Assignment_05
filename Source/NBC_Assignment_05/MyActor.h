@@ -39,10 +39,10 @@ public:
 	virtual void Tick(float DeltaTime) override;
 
 	// 랜덤으로 움직이고 이동 거리 반환
-	double Move();
+	double RandomMoveAndGetDistance();
 
 	// 랜덤으로 각도를 변경하고 회전 각도 반환
-	double Turn();
+	double RandomTurnAndGetAngle();
 
 	// 랜덤으로 무브와 턴을 실행하는 함수
 	void RandomEvent();
